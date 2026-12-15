@@ -170,8 +170,9 @@ const PROJECTS = [
 const SKILLS = [
   { cat: "Research", items: ["User Interviews", "Journey Mapping", "Persona Creation", "Card Sorting", "Usability Testing", "Heuristic Evaluation"] },
   { cat: "Design", items: ["Wireframing", "Prototyping", "Design Systems", "Interaction Design", "Accessibility (WCAG)", "Responsive Design"] },
-  { cat: "Tools", items: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "Miro", "Hotjar"] },
-  { cat: "AI", items: ["ChatGPT", "Claude", "Midjourney", "Adobe Firefly", "Canva AI", "Cursor"] },
+  { cat: "Tools", items: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "Canva", "Miro", "Hotjar"] },
+  { cat: "Development", items: ["HTML / CSS", "Vite", "Supabase", "Git / GitHub", "REST APIs", "Authentication", "Webhooks"] },
+  { cat: "AI", items: ["ChatGPT", "Claude", "Gemini", "Midjourney", "Adobe Firefly", "Cursor", "Lovable"] },
 ];
 
 /* ╔══════════════════════════════════════════════════════╗
@@ -187,7 +188,7 @@ function ParticleCanvas() {
     W();
     window.addEventListener("resize", W);
 
-    const COUNT = 120;
+    const COUNT = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : window.innerWidth < 768 ? 28 : 55;
     const pts = Array.from({ length: COUNT }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -226,7 +227,7 @@ function ParticleCanvas() {
       });
       raf = requestAnimationFrame(draw);
     }
-    draw();
+    if (COUNT) draw();
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", W); };
   }, []);
   return <canvas ref={ref} style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", opacity: 0.55 }} />;
@@ -352,7 +353,10 @@ export default function App() {
   /* ─── global styles ─── */
   const G = `
     *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    :focus-visible{outline:2px solid #c4b5fd;outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media(max-width:768px){.portfolioNav{border-radius:20px!important;flex-wrap:wrap;gap:6px;padding:8px 12px!important}.portfolioNav .nLink{font-size:12px;padding:5px 8px}.sec{padding:72px 0!important}.con{padding-left:18px!important;padding-right:18px!important}}
     body{background:#06070e;color:#fff;font-family:'Inter',ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
     a{color:inherit;text-decoration:none}
     button{font:inherit;cursor:pointer;border:none;background:none}
@@ -411,12 +415,12 @@ export default function App() {
       <div style={{ position: "fixed", left: mouse.x, top: mouse.y, width: 20, height: 20, borderRadius: "50%", transform: "translate(-50%,-50%)", border: "1.5px solid rgba(255,255,255,0.7)", pointerEvents: "none", zIndex: 1000, mixBlendMode: "difference" }} />
 
       {/* ── NAV ── */}
-      <nav style={{ position: "fixed", top: 16, left: "50%", transform: "translateX(-50%)", width: "min(1200px,calc(100% - 24px))", zIndex: 200, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 20px", borderRadius: 999, background: "rgba(6,7,14,0.75)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(24px)" }}>
+      <nav className="portfolioNav" aria-label="Main navigation" style={{ position: "fixed", top: 16, left: "50%", transform: "translateX(-50%)", width: "min(1200px,calc(100% - 24px))", zIndex: 200, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 20px", borderRadius: 999, background: "rgba(6,7,14,0.75)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(24px)" }}>
         <span style={{ fontWeight: 900, fontSize: 16, letterSpacing: "-0.03em" }}>
           <span style={{ background: "linear-gradient(135deg,#8b5cf6,#3b82f6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>G</span>owtham B
         </span>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-          {[["#work", "Work"], ["#about", "About"], ["#contact", "Contact"]].map(([h, l]) => (
+          {[["#work", "Work"], ["#skills", "Skills"], ["#about", "About"], ["#experience", "Experience"], ["#contact", "Contact"]].map(([h, l]) => (
             <a key={h} href={h} className="nLink">{l}</a>
           ))}
           <a href={RESUME_URL} target="_blank" rel="noreferrer" style={{ marginLeft: 8, padding: "7px 18px", borderRadius: 999, background: "linear-gradient(135deg,#8b5cf6,#6366f1)", color: "#fff", fontSize: 14, fontWeight: 600, transition: "opacity 0.2s" }}>Resume ↗</a>
@@ -437,7 +441,7 @@ export default function App() {
               <Reveal>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 999, background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.4)", marginBottom: 32 }}>
                   <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 8px #22c55e", display: "inline-block" }} />
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)" }}>Available for new roles — Bengaluru, India</span>
+                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)" }}>Open to Product & UI/UX roles · Bengaluru / Chennai / Remote</span>
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
@@ -445,12 +449,12 @@ export default function App() {
                   Gowtham B
                 </h1>
                 <h2 style={{ fontSize: "clamp(1.1rem,2.5vw,1.8rem)", fontWeight: 400, color: "rgba(255,255,255,0.55)", letterSpacing: "-0.02em", marginBottom: 24 }}>
-                  AI Product Designer &nbsp;·&nbsp; UI/UX Designer
+                  Product Designer &nbsp;·&nbsp; UI/UX Designer
                 </h2>
               </Reveal>
               <Reveal delay={0.2}>
                 <p style={{ fontSize: 16, lineHeight: 1.8, color: "rgba(255,255,255,0.65)", maxWidth: 520, marginBottom: 40 }}>
-                  Designing intelligent, user-centred digital products through UX research, product thinking, AI-powered experiences, and scalable design systems. Currently at <span style={{ color: "#fff" }}>Unacademy</span>.
+                  Nearly 3 years of experience designing enterprise workflows, EdTech and B2B products. I connect UX research, scalable interfaces and AI-assisted development. Currently at <span style={{ color: "#fff" }}>Urban Gear Gifts LLP</span>.
                 </p>
               </Reveal>
               <Reveal delay={0.3}>
@@ -469,7 +473,7 @@ export default function App() {
               </Reveal>
               <Reveal delay={0.45}>
                 <div style={{ marginTop: 48, display: "flex", gap: 32 }}>
-                  {[["60→90%", "Checkout lift"], ["22s→9s", "Discovery speed"], ["30%", "Support reduction"]].map(([v, l]) => (
+                  {[["~3 years", "Professional experience"], ["10", "Selected projects"], ["30%", "Training query reduction"]].map(([v, l]) => (
                     <div key={l}>
                       <div style={{ fontSize: "1.5rem", fontWeight: 900, background: "linear-gradient(135deg,#fbbf24,#f59e0b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{v}</div>
                       <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 2 }}>{l}</div>
@@ -486,10 +490,10 @@ export default function App() {
                 <div className="glass" style={{ borderRadius: 28, overflow: "hidden", maxWidth: 380, width: "100%", position: "relative" }}>
                   <img src={IMAGE_URLS.profile} alt="Gowtham B" style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "top" }} onError={e => { e.currentTarget.style.background = "#1a1b2e"; e.currentTarget.src = "https://dummyimage.com/380x475/1a1b2e/8b5cf6&text=Gowtham+B"; }} />
                   <div style={{ padding: "20px 24px 24px", background: "linear-gradient(0deg,rgba(6,7,14,0.95),rgba(6,7,14,0.6))" }}>
-                    <div className="kicker" style={{ marginBottom: 6 }}>AI Product Designer</div>
+                    <div className="kicker" style={{ marginBottom: 6 }}>Product Designer</div>
                     <div style={{ fontSize: 18, fontWeight: 700 }}>Gowtham B</div>
                     <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                      {["Figma", "Claude", "Midjourney", "Hotjar"].map(t => (
+                      {["Figma", "Design Systems", "AI-assisted development", "UX Research"].map(t => (
                         <span key={t} style={{ fontSize: 11, padding: "4px 10px", borderRadius: 999, background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.4)", color: "#c4b5fd" }}>{t}</span>
                       ))}
                     </div>
@@ -499,8 +503,8 @@ export default function App() {
                 <div className="glass" style={{ position: "absolute", bottom: -8, left: -8, borderRadius: 16, padding: "12px 16px", display: "flex", alignItems: "center", gap: 10 }}>
                   <span style={{ fontSize: 24 }}>🏆</span>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700 }}>5+ Case Studies</div>
-                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>End-to-end UX delivered</div>
+                    <div style={{ fontSize: 13, fontWeight: 700 }}>10 Selected Projects</div>
+                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>Enterprise, AI & consumer UX</div>
                   </div>
                 </div>
               </div>
@@ -583,8 +587,8 @@ export default function App() {
         <div className="pTrain">
           <div className="pTrack">
             {[...IMAGE_URLS.graphicDesign, ...IMAGE_URLS.graphicDesign].map((img, i) => (
-              <button key={i} className="pCard" onClick={() => setPosterPreview(img)}>
-                <img src={img} alt="Design" onError={e => { e.currentTarget.src = "https://dummyimage.com/180x240/1a1a2e/fff&text=Design"; }} />
+              <button key={i} aria-label={"Open artwork " + ((i % IMAGE_URLS.graphicDesign.length) + 1)} className="pCard" onClick={() => setPosterPreview(img)}>
+                <img src={img} loading="lazy" decoding="async" alt="Visual design project" onError={e => { e.currentTarget.src = "https://dummyimage.com/180x240/1a1a2e/fff&text=Design"; }} />
               </button>
             ))}
           </div>
@@ -594,14 +598,14 @@ export default function App() {
       {posterPreview && (
         <div onClick={() => setPosterPreview(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 500, display: "flex", alignItems: "center", justifyContent: "center", padding: 24, backdropFilter: "blur(12px)" }}>
           <div onClick={e => e.stopPropagation()} style={{ position: "relative", maxWidth: 720, width: "100%", borderRadius: 20, overflow: "hidden", boxShadow: "0 0 80px rgba(139,92,246,0.4)" }}>
-            <button onClick={() => setPosterPreview(null)} style={{ position: "absolute", top: 14, right: 14, width: 36, height: 36, borderRadius: "50%", background: "rgba(0,0,0,0.7)", color: "#fff", fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
+            <button aria-label="Close artwork preview" onClick={() => setPosterPreview(null)} style={{ position: "absolute", top: 14, right: 14, width: 36, height: 36, borderRadius: "50%", background: "rgba(0,0,0,0.7)", color: "#fff", fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2 }}>×</button>
             <img src={posterPreview} alt="Preview" style={{ width: "100%", display: "block" }} />
           </div>
         </div>
       )}
 
       {/* ═══════════════════════════ SKILLS ════════════════════════════════ */}
-      <section className="sec" style={{ background: "rgba(255,255,255,0.015)", position: "relative" }}>
+      <section id="skills" className="sec" style={{ background: "rgba(255,255,255,0.015)", position: "relative" }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1, background: "linear-gradient(90deg,transparent,rgba(251,191,36,0.4),transparent)" }} />
         <div className="con">
           <Reveal>
@@ -612,7 +616,7 @@ export default function App() {
             {SKILLS.map(({ cat, items }, ci) => (
               <Reveal key={cat} delay={ci * 0.08}>
                 <div className="glass" style={{ borderRadius: 20, padding: "24px 22px", height: "100%" }}>
-                  <div className="kicker" style={{ marginBottom: 16, color: ["#c4b5fd", "#93c5fd", "#6ee7b7", "#fde68a"][ci] }}>{cat}</div>
+                  <div className="kicker" style={{ marginBottom: 16, color: ["#c4b5fd", "#93c5fd", "#6ee7b7", "#fde68a", "#c4b5fd"][ci] }}>{cat}</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {items.map(s => <span key={s} className="skillPill">{s}</span>)}
                   </div>
@@ -652,18 +656,18 @@ export default function App() {
           <div className="aboutGrid" style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 40, alignItems: "start" }}>
             <Reveal dir="left">
               <div className="glass" style={{ borderRadius: 24, overflow: "hidden" }}>
-                <img src={IMAGE_URLS.standing} alt="Gowtham B" style={{ width: "100%", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top" }} onError={e => { e.currentTarget.src = "https://dummyimage.com/400x533/1a1b2e/8b5cf6&text=Gowtham"; }} />
+                <img src={IMAGE_URLS.standing} loading="lazy" decoding="async" alt="Gowtham B" style={{ width: "100%", aspectRatio: "3/4", objectFit: "cover", objectPosition: "top" }} onError={e => { e.currentTarget.src = "https://dummyimage.com/400x533/1a1b2e/8b5cf6&text=Gowtham"; }} />
               </div>
             </Reveal>
             <Reveal delay={0.1}>
               <div style={{ display: "grid", gap: 16 }}>
                 <div className="glass" style={{ borderRadius: 20, padding: 28 }}>
                   <h3 style={{ fontSize: "1.6rem", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: 16, lineHeight: 1.3 }}>Designing digital products that earn trust and reduce friction.</h3>
-                  <p style={{ fontSize: 15, lineHeight: 1.85, color: "rgba(255,255,255,0.65)" }}>I'm an AI Product Designer and UI/UX Designer based in Bengaluru. My background spans design operations at Wipro — where I reduced training queries by 30% — to gamified learning experiences at Unacademy.</p>
+                  <p style={{ fontSize: 15, lineHeight: 1.85, color: "rgba(255,255,255,0.65)" }}>I’m a Product Designer and UI/UX Designer based in Bengaluru. My experience spans enterprise design operations at Wipro, gamified learning at Unacademy, and B2B product design at Urban Gear Gifts LLP, where I design internal platforms, customer-facing experiences and AI-assisted catalogue workflows.</p>
                   <p style={{ fontSize: 15, lineHeight: 1.85, color: "rgba(255,255,255,0.65)", marginTop: 12 }}>I bring an operational lens to design: I think about workflows, edge cases, documentation, and the moment something breaks. That makes my products practical, not just pretty.</p>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                  {[["📍", "Bengaluru, India"], ["🎓", "M.UX — Zero Schools, 2023"], ["💼", "UI/UX Designer @ Unacademy"], ["🌐", PORTFOLIO]].map(([icon, text]) => (
+                  {[["📍", "Bengaluru, India"], ["🎓", "Master in UI/UX Design — Zero Schools, 2025"], ["💼", "Product / UI/UX Designer @ Urban Gear"], ["🎓", "B.Sc. Chemistry — Periyar University, 2023"]].map(([icon, text]) => (
                     <div key={text} className="glass" style={{ borderRadius: 16, padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}>
                       <span style={{ fontSize: 20 }}>{icon}</span>
                       <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>{text}</span>
@@ -671,7 +675,7 @@ export default function App() {
                   ))}
                 </div>
                 <div className="glass" style={{ borderRadius: 20, overflow: "hidden" }}>
-                  <img src={IMAGE_URLS.sunset} alt="mood" style={{ width: "100%", height: 180, objectFit: "cover" }} onError={e => { e.currentTarget.style.display = "none"; }} />
+                  <img src={IMAGE_URLS.sunset} loading="lazy" decoding="async" alt="mood" style={{ width: "100%", height: 180, objectFit: "cover" }} onError={e => { e.currentTarget.style.display = "none"; }} />
                 </div>
               </div>
             </Reveal>
@@ -707,7 +711,7 @@ export default function App() {
   {
     logo: IMAGE_URLS.urbanGear,
     co: "Urban Gear Gifts LLP",
-    role: "Product / UI/UX Designer & Developer",
+    role: "Product / UI/UX Designer",
     dates: "Jul 2026 - Present",
     accent: "#f97316",
     bullets: [
@@ -716,6 +720,7 @@ export default function App() {
       "Design and develop the Urban Gear Command Centre covering CRM, dealer management, campaigns, quotations, orders, billing, payments, shipment tracking, analytics, roles, and operational workflows.",
       "Create product catalogues, packaging, exhibition materials, promotional creatives, product presentations, and digital experiences while maintaining brand consistency.",
       "Work on WhatsApp Business/API workflows including campaign management, templates, customer communication, CRM integration, and automation.",
+      "Explore UG NOVA, an AI-assisted catalogue platform; contribute to implementation with Vite, Supabase, APIs, authentication and webhooks."
     ],
   },
   {
@@ -754,7 +759,7 @@ export default function App() {
                         <div style={{ fontWeight: 800, fontSize: 18 }}>{role}</div>
                         <div style={{ fontSize: 14, color: accent, fontWeight: 600, marginTop: 2 }}>{co}</div>
                       </div>
-                      <img src={logo} alt={co} style={{ height: 32, objectFit: "contain", filter: "brightness(1.2)" }} onError={e => { e.currentTarget.style.display = "none"; }} />
+                      <img src={logo} loading="lazy" decoding="async" alt={co} style={{ height: 32, objectFit: "contain", filter: "brightness(1.2)" }} onError={e => { e.currentTarget.style.display = "none"; }} />
                     </div>
                     <ul style={{ paddingLeft: 18, display: "grid", gap: 8 }}>
                       {bullets.map(b => <li key={b} style={{ fontSize: 14, color: "rgba(255,255,255,0.65)", lineHeight: 1.7 }}>{b}</li>)}
@@ -777,7 +782,7 @@ export default function App() {
             <h2 style={{ fontSize: "clamp(2rem,5vw,4rem)", fontWeight: 900, letterSpacing: "-0.05em", marginBottom: 20, lineHeight: 1.1 }}>
               Let's build intelligent,<br />user-centred products<br /><span style={{ background: "linear-gradient(135deg,#8b5cf6,#3b82f6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>together.</span>
             </h2>
-            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.55)", maxWidth: 500, margin: "0 auto 48px" }}>Open to full-time opportunities, freelance projects, and design collaborations.</p>
+            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.55)", maxWidth: 500, margin: "0 auto 48px" }}>Open to full-time Product Designer, UI/UX Designer and Interaction Designer opportunities in Bengaluru, Chennai and remote teams.</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center", marginBottom: 56 }}>
@@ -787,7 +792,7 @@ export default function App() {
               <a href={RESUME_URL} target="_blank" rel="noreferrer" style={{ padding: "14px 24px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.25)", color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: 15 }}>Download Resume ↗</a>
             </div>
           </Reveal>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.3)" }}>© 2026 Gowtham B — AI Product Designer & UI/UX Designer · Bengaluru, India</p>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.3)" }}>© 2026 Gowtham B — Product Designer & UI/UX Designer · Bengaluru, India</p>
         </div>
       </footer>
     </>
