@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
 
 /* ============================================================
    GOWTHAM B — ULTRA PORTFOLIO 2026
@@ -238,52 +236,6 @@ function ParticleCanvas() {
 }
 
 /* ╔══════════════════════════════════════════════════════╗
-   ║  3D PRODUCT VIEWER (pure canvas, no npm dep)        ║
-   ╚══════════════════════════════════════════════════════╝ */
-function Model({ path }) {
-  const { scene } = useGLTF(path);
-
-  return (
-    <primitive
-      object={scene}
-      scale={1.5}
-      position={[0, -1, 0]}
-    />
-  );
-}
-
-function Product3DViewer({ modelPath }) {
-  return (
-    <div style={{ width: "100%", height: "100%" }}>
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-        <ambientLight intensity={2} />
-        <directionalLight position={[5, 5, 5]} intensity={2} />
-
-        <Model path={modelPath} />
-
-        <OrbitControls
-          autoRotate
-          autoRotateSpeed={2}
-        />
-
-        <Environment preset="city" />
-      </Canvas>
-
-      <p
-        style={{
-          textAlign: "center",
-          marginTop: 8,
-          fontSize: 12,
-          color: "rgba(255,255,255,0.5)"
-        }}
-      >
-        ↔ Drag to rotate
-      </p>
-    </div>
-  );
-}
-
-/* ╔══════════════════════════════════════════════════════╗
    ║  SCROLL REVEAL WRAPPER                              ║
    ╚══════════════════════════════════════════════════════╝ */
 function Reveal({ children, delay = 0, dir = "up" }) {
@@ -340,37 +292,9 @@ export default function App() {
   const [posterPreview, setPosterPreview] = useState(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [navOpen, setNavOpen] = useState(false);
-  const [activeProduct, setActiveProduct] = useState(0);
   const heroRef = useRef(null);
   const [scrollY, setScrollY] = useState(0);
 
-  /* Products for 3D viewer */
-const PRODUCT_CARDS = [
-  {
-    label: "Insulated Mug",
-    model: "/models/mug.glb",
-    accent: "#c084fc",
-    desc: "Premium Insulated Mug · Urban Gear"
-  },
-  {
-    label: "Flipper Bottle",
-    model: "/models/bottle.glb",
-    accent: "#38bdf8",
-    desc: "Tritan Sports Bottle · Urban Gear"
-  },
-  {
-    label: "Meal Pro",
-    model: "/models/mealpro.glb",
-    accent: "#fbbf24",
-    desc: "Lunch Box with Bottle · Urban Gear"
-  },
-  {
-    label: "Tango Speaker",
-    model: "/models/speaker.glb",
-    accent: "#34d399",
-    desc: "BT Speaker · Urban Gear"
-  }
-];;
 
   useEffect(() => {
     const onMouse = (e) => setMouse({ x: e.clientX, y: e.clientY });
@@ -450,7 +374,7 @@ const PRODUCT_CARDS = [
           <span style={{ background: "linear-gradient(135deg,#8b5cf6,#3b82f6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>G</span>owtham B
         </span>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-          {[["#work", "Work"], ["#products", "Products"], ["#about", "About"], ["#contact", "Contact"]].map(([h, l]) => (
+          {[["#work", "Work"], ["#about", "About"], ["#contact", "Contact"]].map(([h, l]) => (
             <a key={h} href={h} className="nLink">{l}</a>
           ))}
           <a href={RESUME_URL} target="_blank" rel="noreferrer" style={{ marginLeft: 8, padding: "7px 18px", borderRadius: 999, background: "linear-gradient(135deg,#8b5cf6,#6366f1)", color: "#fff", fontSize: 14, fontWeight: 600, transition: "opacity 0.2s" }}>Resume ↗</a>
@@ -605,86 +529,6 @@ const PRODUCT_CARDS = [
         </div>
       </section>
 
-      {/* ═══════════════════════════ PRODUCT DESIGN (3D) ═══════════════════ */}
-      <section id="products" className="sec" style={{ background: "rgba(255,255,255,0.02)", position: "relative" }}>
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1, background: "linear-gradient(90deg,transparent,rgba(59,130,246,0.5),transparent)" }} />
-        <div className="con">
-          <Reveal>
-            <p className="kicker" style={{ marginBottom: 12 }}>Product Design</p>
-            <h2 style={{ fontSize: "clamp(2rem,4vw,3.2rem)", fontWeight: 900, letterSpacing: "-0.04em", marginBottom: 12 }}>Urban Gear — Packaging & Catalog</h2>
-            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.55)", maxWidth: 600, marginBottom: 48 }}>Full product packaging design for Urban Gear's lifestyle lineup — mug boxes, bottle catalogs, speaker sheets, and bag catalogs. Drag to rotate.</p>
-          </Reveal>
-
-          {/* product selector */}
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 36 }}>
-            {PRODUCT_CARDS.map((p, i) => (
-              <button key={p.label} onClick={() => setActiveProduct(i)}
-                style={{ padding: "10px 20px", borderRadius: 999, fontSize: 13, fontWeight: 600, transition: "all 0.3s", background: activeProduct === i ? `rgba(139,92,246,0.25)` : "rgba(255,255,255,0.06)", border: `1px solid ${activeProduct === i ? "rgba(139,92,246,0.7)" : "rgba(255,255,255,0.12)"}`, color: activeProduct === i ? "#fff" : "rgba(255,255,255,0.6)" }}>
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="productGrid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 28 }}>
-            {/* 3D viewer — spans 2 cols */}
-            <div style={{ gridColumn: "span 2" }}>
-              <Reveal>
-                <div className="glass product3d" style={{ borderRadius: 24, padding: 16, height: 420 }}>
-                 <Product3DViewer
-  modelPath={PRODUCT_CARDS[activeProduct].model}
-/>
-                </div>
-              </Reveal>
-            </div>
-            {/* info panel */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <Reveal delay={0.1} dir="right">
-                <div className="glass" style={{ borderRadius: 20, padding: 24, flexGrow: 1 }}>
-                  <div className="kicker" style={{ marginBottom: 12 }}>Urban Gear®</div>
-                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 8 }}>{PRODUCT_CARDS[activeProduct].label}</h3>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.7, marginBottom: 20 }}>{PRODUCT_CARDS[activeProduct].desc}</p>
-                  <div style={{ display: "grid", gap: 10 }}>
-                    {[["300 GSM", "Premium Paper Board"], ["Matte", "Lamination"], ["CMYK", "4-Color Printing"], ["Spot UV", "Embossing Finish"]].map(([v, l]) => (
-                      <div key={l} style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", borderRadius: 10, background: "rgba(255,255,255,0.06)" }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: "#c4b5fd" }}>{v}</span>
-                        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>{l}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-              <Reveal delay={0.2} dir="right">
-                <div className="glass" style={{ borderRadius: 20, padding: 16, display: "flex", gap: 10, alignItems: "center" }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 12, background: "linear-gradient(135deg,#8b5cf6,#3b82f6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>📦</div>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 700 }}>Full Dieline Delivered</div>
-                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>Print-ready, all sides</div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* product thumbnails strip */}
-          <Reveal delay={0.2}>
-            <div style={{ marginTop: 40, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(160px,1fr))", gap: 14 }}>
-              {[
-                { label: "Mug Package", src: PRODUCT_CARDS[0].src },
-                { label: "Flipper Catalog", src: PRODUCT_CARDS[1].src },
-                { label: "Meal Pro", src: PRODUCT_CARDS[2].src },
-                { label: "Tango Speaker", src: PRODUCT_CARDS[3].src },
-              ].map(({ label, src }) => (
-                <div key={label} className="glass" style={{ borderRadius: 14, overflow: "hidden", transition: "transform 0.3s,box-shadow 0.3s" }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 12px 32px rgba(139,92,246,0.3)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = ""; }}>
-                  <img src={src} alt={label} style={{ width: "100%", height: 110, objectFit: "cover" }} onError={e => { e.currentTarget.src = `https://dummyimage.com/320x220/111/fff&text=${encodeURIComponent(label)}`; }} />
-                  <div style={{ padding: "10px 12px", fontSize: 12, color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{label}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ═══════════════════════════ GRAPHIC DESIGN ═════════════════════════ */}
       <section className="sec" style={{ paddingBottom: 80 }}>
