@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gowtham-b-portfolio.vercel.app/sitemap.xml
