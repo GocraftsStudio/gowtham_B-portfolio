@@ -29,29 +29,21 @@ const IMAGE_URLS = {
   "/projects/booking5.jpg.jpg",
   ],
   neithal: [
-    "https://i.postimg.cc/NjWPHRrH/img-1.png",
-    "https://i.postimg.cc/Gh4QxHRV/img-2.png",
-    "https://i.postimg.cc/t4LmxFx0/img-3.png",
-    "https://i.postimg.cc/HLXv4jwr/img-4.png",
-    "https://i.postimg.cc/PqYVzNWr/img-5.png",
-    "https://i.postimg.cc/QM1YkVQj/img-6.png"
+    "/projects/neithal1.png.png",
+    "/projects/neithal2.png.png",
+    "/projects/neithal3.png.png",
+    "/projects/neithal4.png.png",
+    "/projects/neithal5.png.png",
   ],
   instagrocery: [
-    "https://i.postimg.cc/sX9S3GWN/img-1.png",
-    "https://i.postimg.cc/0jkSj5dR/img-2.png",
-    "https://i.postimg.cc/brmttX3N/img-3.png",
-    "https://i.postimg.cc/yxLZZqv6/img-4.png",
-    "https://i.postimg.cc/prsFFNqr/img-5.png",
-    "https://i.postimg.cc/1XvqqxJr/img-6.png",
+    "/projects/insta1.png.png",
+    "/projects/insta2.png.png",
+    "/projects/insta3.png.png",
   ],
   urban: [
-    "https://i.postimg.cc/66bVqRSg/img-1.png",
-    "https://i.postimg.cc/xjpG8HhQ/img-2.png",
-    "https://i.postimg.cc/qBDcqnSJ/img-3.png",
-    "https://i.postimg.cc/G3gPtYVw/img-4.png",
-    "https://i.postimg.cc/QNYgC5w3/img-5.png",
-    "https://i.postimg.cc/65DdLKBq/img-6.png",
-    "https://i.postimg.cc/sDBYhxCp/img-7.png",
+    "/projects/urban1.png.png",
+    "/projects/urban2.png.png",
+    "/projects/urban3.png.png",
   ],
   graphicDesign: [
     "https://i.postimg.cc/W1HPcjDM/1-1.png",
@@ -168,6 +160,11 @@ const PROJECTS = [
     solution: "Merged shipping + payment into a unified checkout screen with clearer hierarchy.",
     impact: "Checkout completion time reduced by 35 %.",
   },
+  {"id":"06","title":"Urban Gear Command Centre","type":"B2B SaaS · Internal platform","desc":"Dealer CRM and operations platform connecting quotations, orders, invoicing, payments, shipments and campaign management.","tags":["Enterprise UX","CRM","Role-based access"],"accent":"#c6a15b","accentRgb":"198,161,91","images":[],"figma":"#","problem":"Disconnected dealer and operational workflows make it difficult to track work across teams.","solution":"Designed connected workflows, dashboards, role-based permissions and WhatsApp campaign management.","impact":"A unified internal platform with AI-assisted development; no measured outcome claimed.","preview":["Dealer CRM","Quotations & orders","Payments & shipments","Campaign management"]},
+  {"id":"07","title":"UG NOVA","type":"AI product concept · In development","desc":"AI-assisted product discovery and catalogue platform for corporate gifting, with filters, voice search and custom PDF catalogues.","tags":["AI UX","Product discovery","B2B catalogue"],"accent":"#a78bfa","accentRgb":"167,139,250","images":[],"figma":"#","problem":"Finding relevant products across prices, stock, colors and categories requires manual catalogue work.","solution":"Designed advanced filtering, voice-assisted discovery, catalogue generation and OTP at download.","impact":"Concept and development work focused on simplifying product discovery.","preview":["Product filters","Voice-assisted search","Custom PDF catalogues","OTP at download"]},
+  {"id":"08","title":"NEET PG & INI-CET","type":"EdTech · Independent project","desc":"Mock examination platform for timed competitive-exam practice and answer review.","tags":["EdTech","Exam UX","Web application"],"accent":"#38bdf8","accentRgb":"56,189,248","images":[],"figma":"#","problem":"Exam preparation requires clear navigation, time awareness and efficient question review.","solution":"Designed timed mock exams, section navigation, question review, submission and answer explanations.","impact":"Independent application project covering the exam-taking journey.","preview":["Timed mock exams","Section navigation","Question review","Answer explanations"]},
+  {"id":"09","title":"CrackersHub","type":"E-commerce web project","desc":"Festive product browsing and catalogue experience with category navigation and enquiry-oriented workflows.","tags":["E-commerce","Catalogue UX","Responsive design"],"accent":"#fb923c","accentRgb":"251,146,60","images":[],"figma":"#","problem":"Customers need a simple way to explore festive products and make enquiries.","solution":"Designed product browsing, category navigation and enquiry-focused interactions.","impact":"Web project focused on accessible catalogue discovery.","preview":["Product browsing","Category navigation","Catalogue experience","Customer enquiries"]},
+  {"id":"10","title":"Voice AI & Automation","type":"AI interaction · Explorations","desc":"Exploration of conversational interfaces, voice-controlled product discovery and business communication automation.","tags":["Conversational UX","Voice AI","Automation"],"accent":"#2dd4bf","accentRgb":"45,212,191","images":[],"figma":"#","problem":"Repeated product searches and communication tasks can require unnecessary manual effort.","solution":"Explored voice-driven discovery and WhatsApp campaign automation workflows.","impact":"Exploratory work; no production performance claims.","preview":["Conversational interfaces","Voice navigation","Campaign workflows","Business automation"]},
 ];
 
 const SKILLS = [
@@ -258,30 +255,56 @@ function Reveal({ children, delay = 0, dir = "up" }) {
 /* ╔══════════════════════════════════════════════════════╗
    ║  IMAGE CAROUSEL                                     ║
    ╚══════════════════════════════════════════════════════╝ */
-function ImageCarousel({ images, accent }) {
+function ImageCarousel({ images, accent, title, preview }) {
   const [idx, setIdx] = useState(0);
-  useEffect(() => { setIdx(0); }, [images]);
+  const [loaded, setLoaded] = useState("");
+  const [failed, setFailed] = useState("");
+  const src = images[idx];
   useEffect(() => {
-    const t = setInterval(() => setIdx(v => (v + 1) % images.length), 2200);
-    return () => clearInterval(t);
-  }, [images.length]);
+    if (images.length < 2 || loaded !== src) return;
+    const timer = setTimeout(() => setIdx(v => (v + 1) % images.length), 4500);
+    const next = new Image();
+    next.src = images[(idx + 1) % images.length];
+    return () => clearTimeout(timer);
+  }, [images, idx, src, loaded]);
+  const ready = loaded === src && !!src;
   return (
-    <div style={{ position: "relative", width: "100%", borderRadius: 20, overflow: "hidden", background: "#0a0b10", minHeight: 320 }}>
-      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 70% 30%, rgba(${accent ?? "139,92,246"},0.25), transparent 60%)` }} />
-      <img
-        src={images[idx]}
-        alt="project"
-        onError={e => e.currentTarget.src = "https://dummyimage.com/640x400/111/fff&text=Preview"}
-        style={{ width: "100%", height: 320, objectFit: "contain", display: "block", transition: "opacity 0.4s", padding: 12 }}
-      />
-      <div style={{ position: "absolute", bottom: 12, left: 0, right: 0, display: "flex", gap: 6, justifyContent: "center" }}>
-        {images.map((_, i) => (
-          <button key={i} onClick={() => setIdx(i)}
-            style={{ width: i === idx ? 20 : 8, height: 8, borderRadius: 4, background: i === idx ? `#${accent ?? "8b5cf6"}` : "rgba(255,255,255,0.25)", border: "none", cursor: "pointer", padding: 0, transition: "width 0.3s" }} />
-        ))}
-      </div>
+    <div style={{ position:"relative", width:"100%", borderRadius:20, overflow:"hidden", background:"#0a0b10", minHeight:320 }}>
+      <div style={{ position:"absolute", inset:0, background:`radial-gradient(circle at 70% 30%, rgba(${accent},0.22), transparent 70%)` }} />
+      {!src ? (
+        <div style={{position:"relative",padding:32,minHeight:320,display:"flex",flexDirection:"column",justifyContent:"center",gap:16}}>
+          <div style={{fontSize:12,letterSpacing:"0.12em",color:`rgb(${accent})`}}>PROJECT OVERVIEW</div>
+          <h3 style={{fontSize:26,fontWeight:800}}>{title}</h3>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10}}>
+            {(preview || []).map(item => <div key={item} style={{padding:14,borderRadius:12,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(255,255,255,0.12)",fontSize:13}}>{item}</div>)}
+          </div>
+          <p style={{fontSize:12,color:"rgba(255,255,255,0.5)"}}>Feature overview · project screenshots not included</p>
+        </div>
+      ) : (
+        <>
+          {!ready && <div role="status" style={{position:"absolute",inset:0,display:"grid",placeItems:"center",color:"rgba(255,255,255,0.65)",fontSize:14}}>{failed === src ? "Preview unavailable" : "Loading project preview…"}</div>}
+          <img key={src} src={src} alt={title + " — screen " + (idx + 1)} decoding="async" fetchPriority="high"
+            onLoad={() => setLoaded(src)} onError={() => setFailed(src)}
+            style={{position:"relative",width:"100%",height:320,objectFit:"contain",display:"block",padding:12,opacity:ready?1:0,transition:"opacity 0.15s"}} />
+          <div style={{position:"absolute",bottom:12,left:0,right:0,display:"flex",gap:6,justifyContent:"center"}}>
+            {images.map((_,i)=><button key={i} aria-label={"View screen "+(i+1)} aria-pressed={i===idx} onClick={()=>setIdx(i)} style={{width:i===idx?20:8,height:8,borderRadius:4,background:i===idx?`rgb(${accent})`:"rgba(255,255,255,0.3)",border:"none",padding:0}} />)}
+          </div>
+        </>
+      )}
     </div>
   );
+}
+
+const warmedProjectImages = new Set();
+function warmProject(project) {
+  const src = project.images[0];
+  if (!src || warmedProjectImages.has(src)) return;
+  warmedProjectImages.add(src);
+  const img = new Image();
+  img.fetchPriority = "low";
+  img.onload = () => {};
+  img.onerror = () => warmedProjectImages.delete(src);
+  img.src = src;
 }
 
 /* ╔══════════════════════════════════════════════════════╗
@@ -289,6 +312,25 @@ function ImageCarousel({ images, accent }) {
    ╚══════════════════════════════════════════════════════╝ */
 export default function App() {
   const [activeProject, setActiveProject] = useState(PROJECTS[0]);
+  useEffect(() => {
+    const section = document.getElementById("work");
+    if (!section) return;
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      let i = 0;
+      const queue = PROJECTS.filter(p => p.images.length);
+      const step = () => {
+        if (i >= queue.length) return;
+        warmProject(queue[i++]);
+        timer = setTimeout(step, 300);
+      };
+      step();
+    }, {rootMargin:"400px"});
+    observer.observe(section);
+    return () => {observer.disconnect(); clearTimeout(timer);};
+  }, []);
   const [posterPreview, setPosterPreview] = useState(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [navOpen, setNavOpen] = useState(false);
@@ -488,7 +530,7 @@ export default function App() {
           {/* project tabs */}
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 40 }}>
             {PROJECTS.map(p => (
-              <button key={p.id} onClick={() => setActiveProject(p)}
+              <button key={p.id} onPointerEnter={() => warmProject(p)} onFocus={() => warmProject(p)} aria-pressed={activeProject.id === p.id} onClick={() => setActiveProject(p)}
                 style={{ padding: "10px 22px", borderRadius: 999, fontSize: 14, fontWeight: 600, transition: "all 0.3s", background: activeProject.id === p.id ? `rgba(${p.accentRgb},0.25)` : "rgba(255,255,255,0.06)", border: `1px solid ${activeProject.id === p.id ? `rgba(${p.accentRgb},0.7)` : "rgba(255,255,255,0.12)"}`, color: activeProject.id === p.id ? "#fff" : "rgba(255,255,255,0.6)" }}>
                 {p.title}
               </button>
@@ -523,7 +565,7 @@ export default function App() {
               </div>
             </Reveal>
             <Reveal delay={0.15} dir="right">
-              <ImageCarousel images={activeProject.images} accent={activeProject.accentRgb} />
+              <ImageCarousel key={activeProject.id} images={activeProject.images} accent={activeProject.accentRgb} title={activeProject.title} preview={activeProject.preview} />
             </Reveal>
           </div>
         </div>
