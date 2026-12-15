@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState, useMemo } from "react";
    ============================================================ */
 
 /* ───── constants ───── */
-const RESUME_URL = "https://drive.google.com/file/d/11Afcv2lSovB8rAvxIS9Jcz7zOKyx-SP7/view?usp=sharing";
+const RESUME_URL = "/Gowtham_B_Resume.pdf";
 const LINKEDIN_URL = "http://www.linkedin.com/in/gowtham-boothal-84b672266";
 const EMAIL = "gowthamboothal22@gmail.com";
 const PHONE = "+916379148128";
